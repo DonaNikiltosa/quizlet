@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои наборы — Quizlet-клон</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- Экран 1: список сетов -->
+    <section class="screen" id="screen-list">
+      <header class="screen__header">
+        <h1>Мои наборы</h1>
+        <button class="btn btn--primary" id="create-set-btn" type="button">Создать</button>
+      </header>
+
+      <div class="sets" id="sets-list"></div>
+
+      <div class="empty" id="sets-empty" hidden>
+        <p class="empty__title">У тебя пока нет наборов</p>
+        <p class="empty__hint">Создай первый — и начни учить!</p>
+      </div>
+    </section>
+
+    <!-- Экран 2: форма создания / редактирования -->
+    <section class="screen" id="screen-form" hidden>
+      <button class="btn btn--ghost btn--back" id="form-back-btn" type="button">← Назад</button>
+
+      <h2 id="form-title">Создать набор</h2>
+
+      <label class="field">
+        <span class="field__label">Название набора</span>
+        <input class="field__input" id="set-name-input" type="text"
+               placeholder="Например, Английский базовый" maxlength="100">
+      </label>
+
+      <div class="pairs-editor">
+        <div class="pairs-editor__header">
+          <span>Термин</span>
+          <span>Определение</span>
+          <span></span>
+        </div>
+        <div class="pairs-editor__rows" id="pairs-editor-rows"></div>
+        <button class="btn btn--ghost" id="add-pair-btn" type="button">+ Добавить пару</button>
+      </div>
+
+      <p class="form-error" id="form-error" hidden></p>
+
+      <div class="form-actions">
+        <button class="btn btn--primary" id="form-save-btn" type="button">Сохранить</button>
+        <button class="btn btn--ghost" id="form-cancel-btn" type="button">Отмена</button>
+      </div>
+    </section>
+
+    <!-- Экран 3: просмотр сета -->
+    <section class="screen" id="screen-view" hidden>
+      <button class="btn btn--ghost btn--back" id="view-back-btn" type="button">← Назад к наборам</button>
+
+      <header class="screen__header">
+        <div>
+          <h2 id="view-set-name"></h2>
+          <p class="muted" id="view-set-meta"></p>
+        </div>
+      </header>
+
+      <div class="view-actions">
+        <button class="btn btn--primary" id="view-flashcards-btn" type="button">Карточки</button>
+        <button class="btn btn--ghost" id="view-edit-btn" type="button">Редактировать</button>
+        <button class="btn btn--danger" id="view-delete-btn" type="button">Удалить</button>
+      </div>
+
+      <ul class="pairs-view" id="view-pairs"></ul>
+
+      <div class="empty" id="view-empty" hidden>
+        <p class="empty__title">В наборе пока нет пар</p>
+        <p class="empty__hint">Нажми «Редактировать» и добавь.</p>
+      </div>
+    </section>
+
+    <!-- Экран 4: flashcards -->
+    <section class="screen" id="screen-flashcards" hidden>
+      <button class="btn btn--ghost btn--back" id="flashcards-back-btn" type="button">← Назад к набору</button>
+
+      <p class="flashcards__counter" id="flashcards-counter">1 / 1</p>
+
+      <div class="flashcards__card" id="flashcard" role="button" tabindex="0">
+        <div class="flashcards__inner">
+          <div class="flashcards__face flashcards__face--front" id="flashcard-front"></div>
+          <div class="flashcards__face flashcards__face--back" id="flashcard-back"></div>
+        </div>
+      </div>
+
+      <div class="flashcards__controls">
+        <button class="btn btn--ghost" id="flashcards-prev-btn" type="button">← Назад</button>
+        <button class="btn btn--ghost" id="flashcards-next-btn" type="button">Вперёд →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Шаблон строки пары для формы -->
+  <template id="pair-row-template">
+    <div class="pair-row">
+      <input class="field__input" type="text" data-field="term" placeholder="Термин">
+      <input class="field__input" type="text" data-field="definition" placeholder="Определение">
+      <button class="btn btn--icon" type="button" data-action="remove-pair" aria-label="Удалить пару">×</button>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
