@@ -29,6 +29,7 @@ body {
 }
 
 .screen { display: flex; flex-direction: column; gap: 20px; }
+.screen[hidden] { display: none };
 
 .screen__header {
   display: flex;
@@ -246,6 +247,20 @@ h2 { font-size: 20px; }
   gap: 10px;
   justify-content: center;
 }
+
+.modal {
+  margin: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  background: var(--surface);
+  color: var(--text);
+  max-width: 380px;
+  width: calc(100% - 32px);
+}
+.modal::backdrop { background: rgba(0, 0, 0, 0.4); }
+.modal__text { font-weight: 600; margin-bottom: 20px; text-align: center; }
+.modal__actions { display: flex; gap: 10px; justify-content: center; }
 
 /* --- Адаптив --- */
 @media (max-width: 560px) {

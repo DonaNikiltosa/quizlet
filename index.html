@@ -109,6 +109,16 @@
     </div>
   </template>
 
+  <dialog class="modal" id="confirm-dialog">
+    <div class="modal__content">
+      <p class="modal__text" id="confirm-text">Удалить этот набор?</p>
+      <div class="modal__actions">
+        <button class="btn btn--danger" id="confirm-yes-btn" type="button">Удалить</button>
+        <button class="btn btn--ghost" id="confirm-no-btn" type="button">Отмена</button>
+      </div>
+    </div>
+  </dialog>
+
   <script src="script.js"></script>
 </body>
 </html>
